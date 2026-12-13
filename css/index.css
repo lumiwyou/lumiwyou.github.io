@@ -693,9 +693,19 @@ button:focus-visible {
       .certificate-item__issuer {
         color: var(--highlight-color);
         font-weight: bold;
+        display:inline-block;
       }
       .certificate-item__expiration {
         font-style: italic;
+      }
+      .certificate-item__note {
+        border-radius:20em;
+        display: inline-block;
+        padding:0.5em;
+        background-color: lightgreen;
+        color:green;
+        font-size: smaller;
+        border:1px solid lightgreen;
       }
     }
   }
