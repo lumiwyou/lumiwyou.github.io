@@ -4,6 +4,8 @@ const nextSectionButtonLabel = nextSectionButton.querySelector(
     ".next-section-button__label"
 );
 const header = document.querySelector(".page-header");
+const sectionControls = document.querySelector(".section-controls");
+const pageFooter = document.querySelector(".page-footer");
 const sectionLinks = Array.from(
     document.querySelectorAll(".section-minimap a")
 );
@@ -43,6 +45,16 @@ function updateNextSectionButton() {
             link.removeAttribute("aria-current");
         }
     });
+    const controlsRect = sectionControls.getBoundingClientRect();
+    const footerRect = pageFooter.getBoundingClientRect();
+    const controlsOverlapFooter =
+        window.matchMedia("(max-width: 768px)").matches &&
+        controlsRect.top < footerRect.bottom &&
+        controlsRect.bottom > footerRect.top;
+    sectionControls.classList.toggle(
+        "section-controls--footer-visible",
+        controlsOverlapFooter
+    );
     scrollUpdateScheduled = false;
 }
 

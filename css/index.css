@@ -2241,6 +2241,11 @@ button.next-section-button {
     backdrop-filter: blur(0.5rem);
   }
 
+  .section-controls--footer-visible {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
   button.next-section-button {
     position: relative;
     bottom: auto;
