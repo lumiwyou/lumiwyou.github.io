@@ -492,10 +492,39 @@ button:focus-visible {
   visibility: hidden;
 }
 
+.public-key-dialog__download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--button-radius);
+  padding: var(--button-padding);
+  background-color: var(--button-bg);
+  color: var(--text-color);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: var(--button-shadow);
+  transition: var(--button-transition);
+}
+
+.public-key-dialog__download:hover,
+.public-key-dialog__download:focus-visible {
+  border-color: var(--highlight-color);
+  background-color: var(--highlight-color);
+  color: var(--surface-bg);
+}
+
 @media (max-width: 480px) {
   .public-key-dialog__actions {
     align-items: stretch;
     flex-direction: column-reverse;
+  }
+
+  .public-key-dialog__download {
+    width: 100%;
+    box-sizing: border-box;
   }
 }
 
