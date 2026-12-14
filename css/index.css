@@ -1677,6 +1677,12 @@ button.next-section-button {
   height: 0.55rem;
 }
 
+@media (min-width: 769px) {
+  main .content-column {
+    padding-right: clamp(12rem, 16vw, 13rem);
+  }
+}
+
 @media (max-width: 900px) {
   .hero {
     --profile-image-size: clamp(250px, 70vw, 360px);
