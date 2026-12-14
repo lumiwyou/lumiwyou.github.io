@@ -4,110 +4,288 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Complete GPG Guide: Installation, Keys, and Secure Transactions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Varta:wght@300..700&display=swap"
+        rel="stylesheet">
     <style>
         :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-color: #e2e8f0;
-            --accent-color: #38bdf8;
-            --accent-hover: #0ea5e9;
-            --code-bg: #090d16;
-            --border-color: #334155;
+            --page-bg: #f5f7fb;
+            --surface-bg: #fff;
+            --text-color: #212121;
+            --muted-color: #555;
+            --accent-color: hsl(215 100% 24%);
+            --accent-soft: hsl(215 75% 91%);
+            --border-color: #d3d3d3;
+            --code-bg: #334155;
+            --code-text: #fff;
+            --control-bg: #e9e9ed;
+            --control-border: #b7b7b7;
+            --control-hover-text: #fff;
+            color-scheme: light;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme]) {
+                --page-bg: #0f172a;
+                --surface-bg: #1e293b;
+                --text-color: #e2e8f0;
+                --muted-color: #cbd5e1;
+                --accent-color: #38bdf8;
+                --accent-soft: #16344a;
+                --border-color: #334155;
+                --code-bg: #090d16;
+                --code-text: #e2e8f0;
+                --control-bg: #334155;
+                --control-border: #64748b;
+                --control-hover-text: #0f172a;
+                color-scheme: dark;
+            }
         }
 
         body {
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
             margin: 0;
-            padding: 20px;
+            padding: clamp(1rem, 4vw, 3rem);
+            background-color: var(--page-bg);
+            color: var(--text-color);
+            font-family: "Varta", sans-serif;
+            line-height: 1.6;
         }
 
         .container {
+            box-sizing: border-box;
             max-width: 900px;
-            margin: 40px auto;
-            background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-            padding: 40px;
+            margin: 0 auto;
+            padding: clamp(1.5rem, 5vw, 3.5rem);
             border: 1px solid var(--border-color);
+            border-radius: 1.25rem;
+            background:
+                radial-gradient(
+                    circle at 100% 0,
+                    color-mix(in srgb, var(--accent-color) 9%, transparent),
+                    transparent 42%
+                ),
+                var(--surface-bg);
+            box-shadow: 0 0.5rem 1.5rem rgb(20 24 35 / 7%);
+        }
+
+        .guide-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .guide-actions a,
+        .guide-actions button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 2.75rem;
+            box-sizing: border-box;
+            border: 1px solid var(--control-border);
+            border-radius: 999px;
+            padding: 0.65rem 1.1rem;
+            background-color: var(--control-bg);
+            color: var(--text-color);
+            font: inherit;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 0.2rem 0.45rem rgb(20 24 35 / 14%);
+            cursor: pointer;
+        }
+
+        .guide-actions a:hover,
+        .guide-actions button:hover,
+        .guide-actions a:focus-visible,
+        .guide-actions button:focus-visible {
+            border-color: var(--accent-color);
+            background-color: var(--accent-color);
+            color: var(--control-hover-text);
         }
 
         h1 {
-            color: var(--accent-color);
-            font-size: 2.5rem;
-            margin-bottom: 10px;
+            margin: 0 0 1rem;
+            padding-bottom: 1rem;
             border-bottom: 2px solid var(--border-color);
-            padding-bottom: 15px;
+            color: var(--accent-color);
+            font-size: clamp(2rem, 5vw, 3rem);
+            line-height: 1.15;
         }
 
         h2 {
-            color: var(--accent-color);
-            font-size: 1.5rem;
-            margin-top: 35px;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 0.6rem;
+            margin-top: 2.5rem;
+            color: var(--accent-color);
+            font-size: clamp(1.3rem, 3vw, 1.6rem);
+            line-height: 1.3;
         }
 
-        p, li {
-            color: #cbd5e1;
+        p,
+        li {
+            color: var(--muted-color);
         }
 
         ul {
-            padding-left: 20px;
+            padding-left: 1.3rem;
         }
 
         li {
-            margin-bottom: 8px;
+            margin-bottom: 0.5rem;
         }
 
         code {
-            background-color: var(--code-bg);
-            color: #38bdf8;
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-family: monospace;
-            font-size: 0.95em;
+            border-radius: 0.3rem;
+            padding: 0.12rem 0.35rem;
+            background-color: var(--accent-soft);
+            color: var(--accent-color);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.88em;
         }
 
         pre {
-            background-color: var(--code-bg);
-            color: #38bdf8;
-            padding: 15px;
-            border-radius: 6px;
             overflow-x: auto;
-            border: 1px solid var(--border-color);
-            font-family: monospace;
+            margin: 1rem 0;
+            border: 1px solid #475569;
+            border-radius: 0.75rem;
+            padding: 1rem 1.2rem;
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        pre code {
+            padding: 0;
+            background: none;
+            color: inherit;
+            font-size: inherit;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
         }
 
         .step-box {
-            background: rgba(15, 23, 42, 0.6);
-            border-left: 4px solid var(--accent-color);
-            padding: 15px 20px;
-            margin: 15px 0;
-            border-radius: 0 6px 6px 0;
+            margin: 1rem 0;
+            border-left: 3px solid var(--accent-color);
+            border-radius: 0 0.75rem 0.75rem 0;
+            padding: 0.75rem 1.25rem;
+            background-color: var(--accent-soft);
+        }
+
+        .step-box ul {
+            margin: 0.5rem 0;
         }
 
         hr {
-            border: 0;
             height: 1px;
-            background: var(--border-color);
-            margin: 30px 0;
+            margin: 2rem 0;
+            border: 0;
+            background-color: var(--border-color);
         }
 
         .footer {
-            margin-top: 40px;
-            text-align: center;
+            margin-top: 2.5rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1rem;
+            color: var(--muted-color);
             font-size: 0.9rem;
-            color: #94a3b8;
+            text-align: center;
+        }
+
+        .footer p {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 520px) {
+            body {
+                padding: 0.75rem;
+            }
+
+            .guide-actions {
+                align-items: stretch;
+                flex-direction: column-reverse;
+            }
+        }
+
+        @page {
+            margin: 1.6cm;
+        }
+
+        @media print {
+            :root:not([data-theme]) {
+                --page-bg: #fff;
+                --surface-bg: #fff;
+                --text-color: #111;
+                --muted-color: #333;
+                --accent-color: #123b70;
+                --accent-soft: #eff6ff;
+                --border-color: #ccc;
+                --code-bg: #f1f5f9;
+                --code-text: #111;
+            }
+
+            body {
+                padding: 0;
+                background: #fff;
+                color: #111;
+                font-size: 10.5pt;
+            }
+
+            .container {
+                max-width: none;
+                margin: 0;
+                border: 0;
+                border-radius: 0;
+                padding: 0;
+                background: #fff;
+                box-shadow: none;
+            }
+
+            .guide-actions {
+                display: none;
+            }
+
+            h1,
+            h2 {
+                break-after: avoid;
+            }
+
+            pre,
+            .step-box {
+                break-inside: avoid;
+            }
+
+            pre {
+                border-color: #64748b;
+                background: #f1f5f9;
+                color: #111;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            pre code {
+                color: #111;
+            }
+
+            .step-box {
+                background: #eff6ff;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
         }
     </style>
 </head>
 <body>
 
 <div class="container">
+    <nav class="guide-actions" aria-label="Guide actions">
+        <a href="index.html#contact">Back to portfolio</a>
+        <button type="button" id="save-as-pdf">Save as PDF</button>
+    </nav>
     <h1>GPG Master Guide</h1>
     <p>A step-by-step framework for Windows, Mac, and Linux users on how to install, manage keys, and execute secure cryptographic transactions.</p>
 
@@ -164,5 +342,10 @@
     </div>
 </div>
 
+<script>
+    document.getElementById("save-as-pdf").addEventListener("click", () => {
+        window.print();
+    });
+</script>
 </body>
 </html>
