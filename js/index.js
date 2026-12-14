@@ -4,6 +4,9 @@ const nextSectionButtonLabel = nextSectionButton.querySelector(
     ".next-section-button__label"
 );
 const header = document.querySelector(".page-header");
+const sectionLinks = Array.from(
+    document.querySelectorAll(".section-minimap a")
+);
 let scrollUpdateScheduled = false;
 
 function getCurrentSectionIndex() {
@@ -20,7 +23,8 @@ function getCurrentSectionIndex() {
 }
 
 function updateNextSectionButton() {
-    const isLastSection = getCurrentSectionIndex() >= sections.length - 1;
+    const currentIndex = getCurrentSectionIndex();
+    const isLastSection = currentIndex >= sections.length - 1;
     nextSectionButtonLabel.textContent = isLastSection
         ? "Back to top"
         : "Next section";
@@ -32,6 +36,13 @@ function updateNextSectionButton() {
         "next-section-button--top",
         isLastSection
     );
+    sectionLinks.forEach((link, index) => {
+        if (index === currentIndex) {
+            link.setAttribute("aria-current", "location");
+        } else {
+            link.removeAttribute("aria-current");
+        }
+    });
     scrollUpdateScheduled = false;
 }
 

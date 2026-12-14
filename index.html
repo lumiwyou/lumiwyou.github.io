@@ -464,11 +464,23 @@
                 </footer>
             </section>
         </main>
-        <button class="next-section-button" type="button"
-            aria-label="Go to the next section">
-            <span class="next-section-button__label">Next section</span>
-            <span class="next-section-button__icon" aria-hidden="true"></span>
-        </button>
+        <div class="section-controls">
+            <nav class="section-minimap" aria-label="Page sections">
+                <div class="section-minimap__links">
+                    <a href="#about">About</a>
+                    <a href="#biography">Biography</a>
+                    <a href="#portfolio">Portfolio</a>
+                    <a href="#skillset">Skillset</a>
+                    <a href="#contact">Contact</a>
+                    <a href="#certificates">Certificates</a>
+                </div>
+            </nav>
+            <button class="next-section-button" type="button"
+                aria-label="Go to the next section">
+                <span class="next-section-button__label">Next section</span>
+                <span class="next-section-button__icon" aria-hidden="true"></span>
+            </button>
+        </div>
         <script src="js/index.js"></script>
         <script src="js/projects.js"></script>
     </body>
