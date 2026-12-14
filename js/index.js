@@ -4,8 +4,9 @@ const nextSectionButtonLabel = nextSectionButton.querySelector(
     ".next-section-button__label"
 );
 const header = document.querySelector(".page-header");
-const sectionControls = document.querySelector(".section-controls");
-const pageFooter = document.querySelector(".page-footer");
+const main = document.querySelector("main");
+const mobileMenuToggle = document.querySelector(".mobile-menu-toggle");
+const mobileMenu = document.querySelector(".mobile-menu");
 const sectionLinks = Array.from(
     document.querySelectorAll(".section-minimap a")
 );
@@ -15,6 +16,33 @@ const publicKeyStatus = document.querySelector("[data-public-key-status]");
 const copyPublicKeyButton = document.querySelector("[data-public-key-copy]");
 let publicKeyLoaded = false;
 let scrollUpdateScheduled = false;
+
+function setMobileMenuOpen(isOpen) {
+    mobileMenu.classList.toggle("mobile-menu--open", isOpen);
+    mobileMenuToggle.setAttribute("aria-expanded", String(isOpen));
+    mobileMenuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close menu" : "Open menu"
+    );
+}
+
+mobileMenuToggle.addEventListener("click", () => {
+    setMobileMenuOpen(!mobileMenu.classList.contains("mobile-menu--open"));
+});
+
+mobileMenu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setMobileMenuOpen(false));
+});
+
+document.addEventListener("keydown", (event) => {
+    if (
+        event.key === "Escape" &&
+        mobileMenu.classList.contains("mobile-menu--open")
+    ) {
+        setMobileMenuOpen(false);
+        mobileMenuToggle.focus();
+    }
+});
 
 async function loadPublicKey() {
     publicKeyStatus.textContent = "";
@@ -72,11 +100,13 @@ copyPublicKeyButton.addEventListener("click", async () => {
 });
 
 function getCurrentSectionIndex() {
-    const headerBottom = header.getBoundingClientRect().bottom;
+    const sectionTop = window.matchMedia("(max-width: 768px)").matches
+        ? main.getBoundingClientRect().top
+        : header.getBoundingClientRect().bottom;
     let currentIndex = 0;
 
     sections.forEach((section, index) => {
-        if (section.getBoundingClientRect().top <= headerBottom + 1) {
+        if (section.getBoundingClientRect().top <= sectionTop + 1) {
             currentIndex = index;
         }
     });
@@ -105,27 +135,25 @@ function updateNextSectionButton() {
             link.removeAttribute("aria-current");
         }
     });
-    const controlsRect = sectionControls.getBoundingClientRect();
-    const footerRect = pageFooter.getBoundingClientRect();
-    const controlsOverlapFooter =
-        window.matchMedia("(max-width: 768px)").matches &&
-        controlsRect.top < footerRect.bottom &&
-        controlsRect.bottom > footerRect.top;
-    sectionControls.classList.toggle(
-        "section-controls--footer-visible",
-        controlsOverlapFooter
-    );
     scrollUpdateScheduled = false;
 }
 
-window.addEventListener("scroll", () => {
+function scheduleScrollUpdate() {
     if (!scrollUpdateScheduled) {
         scrollUpdateScheduled = true;
         window.requestAnimationFrame(updateNextSectionButton);
     }
-}, { passive: true });
+}
 
-window.addEventListener("resize", updateNextSectionButton);
+window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
+main.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
+
+window.addEventListener("resize", () => {
+    updateNextSectionButton();
+    if (window.innerWidth > 768) {
+        setMobileMenuOpen(false);
+    }
+});
 
 nextSectionButton.addEventListener("click", () => {
     const currentIndex = getCurrentSectionIndex();

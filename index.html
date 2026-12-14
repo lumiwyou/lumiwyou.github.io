@@ -77,12 +77,13 @@
                     </div>
                 </nav>
                 <button class="mobile-menu-toggle" type="button"
-                    aria-label="Open menu">
+                    aria-label="Open menu" aria-expanded="false"
+                    aria-controls="mobile-menu">
                     <span></span><span></span><span></span>
                 </button>
             </div>
         </header>
-        <aside class="mobile-menu">
+        <aside class="mobile-menu" id="mobile-menu">
             <nav class="mobile-menu__list">
                 <a class="mobile-menu__button" href="#about">About</a>
                 <a class="mobile-menu__button" href="#portfolio">Portfolio</a>
@@ -131,13 +132,24 @@
                                 <h3 class="hero__role">JavaScript Fullstack
                                     Engineer</h3>
                                 <p class="hero__bio">
-                                    The name is Lumi and I am a security-focused Javascript
-                                    Fullstack Engineer currently studying at Chas
-                                    Academy in Stockholm!
+                                    Security-focused JavaScript Fullstack
+                                    Engineer studying at Chas Academy.
                                 </p>
-                                <p class="hero__meta">
-                                    Chas Academy · Stockholm
-                                </p>
+                                <dl class="hero__recruiter-snapshot"
+                                    aria-label="Professional summary">
+                                    <div>
+                                        <dt>Location</dt>
+                                        <dd>Stockholm, Sweden</dd>
+                                    </div>
+                                    <div>
+                                        <dt>Studies</dt>
+                                        <dd>Fullstack JavaScript Engineering · Chas Academy</dd>
+                                    </div>
+                                    <div>
+                                        <dt>Focus</dt>
+                                        <dd>Full-stack development · Cybersecurity · Linux</dd>
+                                    </div>
+                                </dl>
                                 <div class="hero__actions">
                                     <div class="hero__primary-actions">
                                         <a href="#portfolio"
@@ -302,7 +314,7 @@
                 <div class="section__content">
                     <div class="content-column skills-content">
                         <h2>My skills</h2>
-                        <p class="skills-intro">Here are my technical skills</p>
+                        <p class="skills-intro">Technical skills and professional strengths</p>
                         <div class="skills-grid">
                             <article class="skill-card">
                                 <h3>Backend</h3>
@@ -349,6 +361,16 @@
                                     <li><img class="skill-logo" draggable="false"
                                             src="https://cdn.jsdelivr.net/npm/simple-icons@v14/icons/githubcopilot.svg"
                                             alt="GitHub Copilot"><span>GitHub Copilot</span></li>
+                                </ul>
+                            </article>
+                            <article class="skill-card">
+                                <h3>Professional strengths</h3>
+                                <ul class="skill-list">
+                                    <li><span>Leadership</span></li>
+                                    <li><span>Communication</span></li>
+                                    <li><span>Confidence</span></li>
+                                    <li><span>Teamwork</span></li>
+                                    <li><span>Mentorship</span></li>
                                 </ul>
                             </article>
                         </div>
@@ -489,7 +511,6 @@
                                 <a href="#portfolio">Portfolio</a>
                                 <a href="#contact">Contact</a>
                                 <a href="#certificates">Certificates</a>
-                                <a href="#cv">CV</a>
                             </nav>
                         </div>
                         <p class="page-footer__copyright">Copyright &copy;
