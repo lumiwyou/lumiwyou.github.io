@@ -2,8 +2,11 @@
 :root {
   --header-height: 80px;
   --accent-hue: 215; 
+  --radius-card: 1.25rem;
+  --radius-control: 0.75rem;
+  --radius-pill: 999px;
   --button-bg: #e9e9ed;
-  --button-radius: 999px;
+  --button-radius: var(--radius-pill);
   --button-padding: 0.75rem 1.25rem;
   --button-transition: border-color 180ms ease, box-shadow 180ms ease,
     color 180ms ease;
@@ -25,6 +28,11 @@
   --text-color: #212121;
   --muted-color: #555;
   --link-color: var(--border-accent);
+  --footer-bg: #334155;
+  --footer-border: #475569;
+  --footer-text: #fff;
+  --status-bg: var(--color-alpha);
+  --status-text: var(--highlight-color);
 }
 
 .debug-accent-picker {
@@ -37,7 +45,7 @@
   gap: 0.5rem;
   padding: 0.5rem;
   border: 1px solid var(--page-border);
-  border-radius: 0.75rem;
+  border-radius: var(--radius-control);
   background-color: var(--surface-bg);
   color: var(--text-color);
   font-size: 0.75rem;
@@ -407,7 +415,7 @@ button:focus-visible {
   margin-top: 2rem;
   padding: 1rem 1.1rem;
   border-left: 3px solid var(--highlight-color);
-  border-radius: 0 0.75rem 0.75rem 0;
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
   background-color: var(--color-alpha);
 }
 
@@ -437,7 +445,7 @@ button:focus-visible {
   width: 100%;
   padding: 0.85rem 1rem;
   border: 1px solid var(--border-subtle);
-  border-radius: 0.75rem;
+  border-radius: var(--radius-control);
   background-color: var(--surface-bg);
   color: var(--text-color);
   font: inherit;
@@ -509,8 +517,7 @@ button:focus-visible {
 .github-activity,
 .contact-card {
   border: 1px solid var(--page-border);
-  border-top: 3px solid var(--highlight-color);
-  border-radius: 1.25rem;
+  border-radius: var(--radius-card);
   background:
     radial-gradient(
       circle at 100% 0,
@@ -700,13 +707,13 @@ button:focus-visible {
         font-style: italic;
       }
       .certificate-item__note {
-        border-radius:20em;
         display: inline-block;
-        padding:0.5em;
-        background-color: lightgreen;
-        color:green;
+        padding: 0.4em 0.75em;
+        border-radius: var(--radius-pill);
+        background-color: var(--status-bg);
+        color: var(--status-text);
         font-size: smaller;
-        border:1px solid lightgreen;
+        border: 1px solid var(--border-accent);
       }
     }
   }
@@ -717,7 +724,7 @@ button:focus-visible {
 }
 
 .certificate-item__image img {
-  border-radius: 0.75rem;
+  border-radius: var(--radius-control);
 }
 
 .section--tertiary {
@@ -1034,7 +1041,7 @@ button:focus-visible {
   gap: 0.6rem;
   padding: 0.65rem 0.85rem;
   border: 1px solid var(--page-border);
-  border-radius: 0.75rem;
+  border-radius: var(--radius-control);
   background-color: var(--surface-bg);
   box-shadow: var(--card-shadow);
   line-height: 1.2;
@@ -1197,8 +1204,7 @@ a.hero__social-link--github:hover {
   scrollbar-width: thin;
   padding: 0;
   border: 1px solid var(--page-border);
-  border-top: 3px solid var(--highlight-color);
-  border-radius: 1.25rem;
+  border-radius: var(--radius-card);
   background: var(--surface-bg);
   color: var(--text-color);
   box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 28%);
@@ -1298,7 +1304,7 @@ button.projects-dialog__close {
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--page-border);
-  border-radius: 0.75rem;
+  border-radius: var(--radius-control);
   background: var(--surface-bg);
   box-shadow: var(--card-shadow);
 }
@@ -1355,7 +1361,7 @@ button.projects-dialog__close {
   display: inline-flex;
   align-items: center;
   padding: 0.15rem 0.45rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--color-alpha);
   color: var(--highlight-color);
   font-size: 0.68rem;
@@ -1442,7 +1448,7 @@ button.projects-dialog__close {
   height: clamp(18rem, 48vh, 30rem);
   overflow: hidden;
   border: 1px solid var(--border-subtle);
-  border-radius: 0.75rem;
+  border-radius: var(--radius-control);
   background-color: var(--surface-bg);
   box-shadow: var(--card-shadow);
 }
@@ -1516,10 +1522,10 @@ button.projects-dialog__close {
 
 .page-footer {
   margin-top: auto;
-  background-color: #334155;
+  background-color: var(--footer-bg);
   padding-block: 1.5rem 1rem;
-  border-top: 1px solid #475569;
-  color: #fff;
+  border-top: 1px solid var(--footer-border);
+  color: var(--footer-text);
   text-align: start;
 }
 
@@ -1556,7 +1562,7 @@ button.projects-dialog__close {
 }
 
 .page-footer__nav a {
-  color: #fff;
+  color: var(--footer-text);
   text-decoration-color: transparent;
   transition: color 160ms ease, text-decoration-color 160ms ease;
 }
@@ -1569,9 +1575,9 @@ button.projects-dialog__close {
 
 .page-footer__copyright {
   padding-top: 0.9rem;
-  border-top: 1px solid #64748b;
+  border-top: 1px solid var(--footer-border);
   margin: 0;
-  color: #fff;
+  color: var(--footer-text);
   font-size: 0.9rem;
 }
 
@@ -1627,7 +1633,7 @@ button.next-section-button {
   flex-direction: column;
   padding: 0.45rem;
   border: 1px solid var(--page-border);
-  border-radius: 0.9rem;
+  border-radius: var(--radius-card);
   background-color: color-mix(in srgb, var(--surface-bg) 88%, transparent);
   box-shadow: var(--card-shadow);
   transform: translateY(-50%);
@@ -2123,18 +2129,16 @@ button.next-section-button {
     --text-color: #e2e8f0;
     --muted-color: #a8b3c2;
     --link-color: hsl(var(--accent-hue) 85% 80%);
+    --footer-bg: var(--surface-bg);
+    --footer-border: var(--page-border);
+    --footer-text: var(--text-color);
   }
 
   .page-header,
-  .page-footer,
   .section,
   .section--tertiary {
     background-color: var(--surface-bg);
     color: var(--text-color);
-  }
-
-  .page-footer {
-    border-top-color: #334155;
   }
 
   .section .section__title,
@@ -2239,7 +2243,7 @@ button.next-section-button {
     box-sizing: border-box;
     width: min(28rem, calc(100vw - 2rem));
     border: 1px solid var(--page-border);
-    border-radius: 1rem;
+    border-radius: var(--radius-card);
     overflow: hidden;
     background-color: color-mix(in srgb, var(--surface-bg) 92%, transparent);
     box-shadow: var(--card-shadow);
