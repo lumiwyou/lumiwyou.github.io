@@ -324,6 +324,7 @@ button:focus-visible {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
+  isolation: isolate;
   min-height: calc(100vh - var(--header-height));
   min-height: calc(100svh - var(--header-height));
   padding-bottom: calc(2em + 4rem);
@@ -1115,6 +1116,11 @@ a.hero__social-link--github:hover {
   color: var(--muted-color);
 }
 
+.featured-projects__status {
+  margin: 0.75rem 0 0;
+  color: var(--muted-color);
+}
+
 .project-catalog .project-card {
   position: relative;
   display: flex;
@@ -1172,6 +1178,224 @@ a.hero__social-link--github:hover {
   border-radius: 0.2rem;
   outline: 2px solid var(--highlight-color);
   outline-offset: 3px;
+}
+
+.projects-open-button {
+  margin-top: 1.25rem;
+}
+
+.projects-dialog {
+  --projects-dialog-padding: clamp(1rem, 2vw, 1.5rem);
+  width: min(68rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: 88vh;
+  max-height: 88dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  scrollbar-color: var(--highlight-color) var(--letter-bg);
+  scrollbar-width: thin;
+  padding: 0;
+  border: 1px solid var(--page-border);
+  border-top: 3px solid var(--highlight-color);
+  border-radius: 1.25rem;
+  background: var(--surface-bg);
+  color: var(--text-color);
+  box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 28%);
+}
+
+.projects-dialog::-webkit-scrollbar {
+  width: 0.7rem;
+}
+
+.projects-dialog::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background: var(--letter-bg);
+}
+
+.projects-dialog::-webkit-scrollbar-thumb {
+  border: 2px solid var(--letter-bg);
+  border-radius: 999px;
+  background: var(--highlight-color);
+}
+
+.projects-dialog::-webkit-scrollbar-thumb:hover {
+  background: var(--border-accent);
+}
+
+.projects-dialog::backdrop {
+  background: rgb(10 15 25 / 68%);
+  backdrop-filter: blur(3px);
+}
+
+.projects-dialog__header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  padding: 0.75rem var(--projects-dialog-padding) 0.5rem;
+  background: var(--surface-bg);
+}
+
+.projects-dialog__eyebrow {
+  margin: 0 0 0.25rem;
+  color: var(--highlight-color);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.projects-dialog__header h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+button.projects-dialog__close {
+  flex: 0 0 auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.projects-dialog__status {
+  margin: 0 var(--projects-dialog-padding) 0.75rem;
+  color: var(--muted-color);
+}
+
+.projects-groups {
+  padding: 0 var(--projects-dialog-padding) var(--projects-dialog-padding);
+}
+
+.projects-dialog__retry {
+  margin-left: 0.5rem;
+}
+
+.projects-group + .projects-group {
+  margin-top: 1.25rem;
+}
+
+.projects-group__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.projects-group__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0.65rem;
+}
+
+.repository-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--page-border);
+  border-radius: 0.75rem;
+  background: var(--surface-bg);
+  box-shadow: var(--card-shadow);
+}
+
+.repository-card__preview {
+  display: grid;
+  min-height: 4rem;
+  aspect-ratio: 4 / 1;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 100% 0,
+      color-mix(in srgb, var(--highlight-color) 26%, transparent),
+      transparent 65%
+    ),
+    var(--letter-bg);
+}
+
+.repository-card__preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.repository-card__preview img[hidden] {
+  display: none;
+}
+
+.repository-card__preview-fallback {
+  color: var(--highlight-color);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.repository-card__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0.7rem;
+}
+
+.repository-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.repository-card__tag,
+.repository-card__flagship,
+.repository-card__codebase {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: var(--color-alpha);
+  color: var(--highlight-color);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.repository-card__flagship {
+  background: var(--highlight-color);
+  color: var(--surface-bg);
+}
+
+.repository-card__codebase {
+  border: 1px solid var(--page-border);
+  background: var(--letter-bg);
+  color: var(--text-color);
+}
+
+.repository-card__name {
+  margin: 0.55rem 0 0.15rem;
+  overflow-wrap: anywhere;
+  font-size: 1.05rem;
+}
+
+.repository-card__description {
+  margin: 0.5rem 0 0.65rem;
+  color: var(--muted-color);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.repository-card__link {
+  margin-top: auto;
+  color: var(--link-color);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.repository-card__link:hover,
+.repository-card__link:focus-visible {
+  text-decoration: underline;
 }
 
 .github-activity {
@@ -1500,6 +1724,15 @@ button.next-section-button {
 
   .project-card__link {
     font-size: 0.85rem;
+  }
+
+  .projects-open-button {
+    align-self: center;
+    margin-top: 0.75rem;
+  }
+
+  .projects-group__cards {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .biography-map {
