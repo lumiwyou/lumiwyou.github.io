@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" class="blog-document">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description"
+            content="Articles by Lumi Hyväri, loaded from dev.to and organized by publication date.">
+        <meta name="author" content="Lumi Hyväri">
+        <meta name="robots" content="index, follow">
+        <meta name="theme-color" content="#0f172a">
+        <link rel="canonical" href="https://lumiwyou.github.io/blog/">
+        <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Playwrite+CA+Guides&display=swap"
+            rel="stylesheet">
+        <link
+            href="https://fonts.googleapis.com/css2?family=Varta:wght@300..700&display=swap"
+            rel="stylesheet">
+        <link rel="stylesheet" href="/css/index.css">
+        <link rel="stylesheet" href="/css/blog.css">
+        <title>Blog | Lumi Hyväri</title>
+    </head>
+    <body class="blog-page">
+        <header class="page-header">
+            <div class="content-column page-header__content">
+                <a href="/" aria-label="Lumi Hyväri home">
+                    <img class="site-logo" src="/img/logo.svg"
+                        draggable="false" alt="Lumi Hyväri">
+                </a>
+                <nav class="main-nav" aria-label="Main navigation">
+                    <a class="main-nav__link" href="/">Back to portfolio</a>
+                    <div class="main-nav__socials">
+                        <a href="https://www.linkedin.com/in/lumi-hyv%C3%A4ri/"
+                            aria-label="LinkedIn">
+                            <img class="social-link"
+                                src="/img/linkedin-header.svg" alt="LinkedIn">
+                        </a>
+                        <a href="https://github.com/lumiwyou"
+                            aria-label="GitHub">
+                            <img class="social-link" src="/img/github.svg"
+                                alt="GitHub">
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </header>
+        <main>
+            <section class="section section--secondary" id="blog">
+                <div class="section__title">
+                    <div class="content-column">
+                        <h1>Blog</h1>
+                    </div>
+                </div>
+                <div class="section__content">
+                    <div class="content-column">
+                        <p class="blog-intro">
+                            Here you can find and read my posts
+                            <a href="https://dev.to/lumiwyou">dev.to/lumiwyou</a>
+                        </p>
+                        <div class="blog-posts" id="blog-posts" aria-live="polite">
+                            <p class="blog-status" role="status">
+                                Loading posts…
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <footer class="page-footer">
+                    <div class="content-column page-footer__content">
+                        <div class="page-footer__top">
+                            <a class="page-footer__logo-link" href="/"
+                                aria-label="Lumi Hyväri, back to portfolio">
+                                <img class="page-footer__logo"
+                                    src="/img/logo.svg" alt="Lumi Hyväri">
+                            </a>
+                            <nav class="page-footer__nav"
+                                aria-label="Footer navigation">
+                                <a href="/">Portfolio</a>
+                                <a href="https://dev.to/lumiwyou">dev.to</a>
+                            </nav>
+                        </div>
+                        <p class="page-footer__copyright">Copyright &copy;
+                            Lumi Hyväri</p>
+                    </div>
+                </footer>
+            </section>
+        </main>
+        <dialog class="blog-reader" id="blog-reader"
+            aria-labelledby="blog-reader-title">
+            <div class="blog-reader__surface">
+                <header class="blog-reader__header">
+                    <div class="blog-reader__heading">
+                        <p class="blog-reader__eyebrow">Blog reader</p>
+                        <h2 id="blog-reader-title"></h2>
+                        <time class="blog-reader__date"></time>
+                    </div>
+                    <button class="blog-reader__close" type="button"
+                        aria-label="Close reader">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </header>
+                <p class="blog-reader__status" role="status"
+                    aria-live="polite"></p>
+                <article class="blog-reader__content"></article>
+                <footer class="blog-reader__footer">
+                    <a class="blog-reader__source" target="_blank"
+                        rel="noopener noreferrer">Open original on dev.to</a>
+                </footer>
+            </div>
+        </dialog>
+        <div class="section-controls blog-date-controls" hidden>
+            <nav class="section-minimap" aria-label="Blog dates">
+                <ul class="section-minimap__links"></ul>
+            </nav>
+            <button class="next-section-button" type="button"
+                aria-label="Go to the next month">
+                <span class="next-section-button__label">Next month</span>
+                <span class="next-section-button__icon" aria-hidden="true"></span>
+            </button>
+        </div>
+        <script src="/js/blog.js"></script>
+    </body>
+</html>
